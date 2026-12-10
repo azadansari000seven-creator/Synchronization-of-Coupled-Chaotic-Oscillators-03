@@ -1,20 +1,20 @@
 ## Introduction
 
 
-<b>Discipline | <b>Fill your discipline name here
+<b>Discipline | <b>Azad Ansari
 :--|:--|
-<b> Lab | <b> Fill your lab name here
-<b> Experiment|     <b> Fill your experiment name and number here
+<b> Lab | <b>Virtual Phisics lab
+<b> Experiment|     <b>Synchronization of coupled chaotic oscillator
 
 ### About the Experiment 
 
-Fill a brief description of this experiment here
+An interactive virtual laboratory for exploring synchronization in two symmetrically coupled chaotic Rössler oscillators. Students vary the coupling strength and initial difference, then compare the signals, phase portraits, and RMS error to assess synchronization.
 
-<b>Name of Developer | <b> Fill the name of experiment owner here 
+<b>Name of Developer | <b> Azad Ansari
 :--|:--|
-<b> Institute | <b>  
-<b> Email id|     <b>  
-<b> Department |  
+<b> Institute | <b>Rajkiya Engineering College Banda  
+<b> Email id|     <b>2507340130023@recbanda.ac.in
+<b> Department | <b>Information Technology
 
 ### Contributors List
 
