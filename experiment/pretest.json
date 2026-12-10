@@ -4,70 +4,172 @@
     {
       "question": "Which statement best describes a chaotic system?",
       "answers": {
-        "a": "Its motion is random and has no governing rules.",
-        "b": "It follows deterministic rules and can be sensitive to initial conditions.",
-        "c": "It always settles to a fixed point.",
-        "d": "It repeats exactly after one time step."
+        "a": "It follows no rules and is entirely random.",
+        "b": "It follows deterministic rules but can be very sensitive to initial conditions.",
+        "c": "It always settles to a constant value.",
+        "d": "It repeats the same state after every time step."
       },
       "explanations": {
-        "a": "A deterministic model follows rules, even when its long-term behavior is difficult to predict.",
-        "b": "Correct. Chaos is deterministic and can show sensitive dependence on initial conditions.",
-        "c": "A chaotic trajectory need not settle to a fixed point.",
-        "d": "A chaotic trajectory is generally aperiodic rather than repeating exactly after a fixed step."
+        "a": "Chaos can look irregular, but a chaotic model still follows definite rules.",
+        "b": "Correct. Chaotic systems are deterministic and can respond strongly to small changes in their starting state.",
+        "c": "A chaotic system generally continues to evolve rather than settling to one constant value.",
+        "d": "A chaotic trajectory is generally aperiodic rather than repeating after every time step."
       },
       "correctAnswer": "b",
       "difficulty": "beginner"
     },
     {
-      "question": "What happens to the coupling term when κ = 0?",
+      "question": "In a deterministic model, what does the same initial condition produce when all parameters are unchanged?",
       "answers": {
-        "a": "The two oscillators do not influence each other through that term.",
-        "b": "Both oscillators stop moving.",
-        "c": "The oscillators become identical immediately.",
-        "d": "The model parameters a, b, and c become zero."
+        "a": "The same trajectory each time.",
+        "b": "A random trajectory each time.",
+        "c": "A trajectory that stops immediately.",
+        "d": "A trajectory with different equations."
       },
       "explanations": {
-        "a": "Correct. With κ = 0, the terms κ(x₂ − x₁) and κ(x₁ − x₂) vanish.",
-        "b": "The coupling is removed, but each oscillator continues to follow its own equations.",
-        "c": "No coupling means there is no coupling-driven convergence.",
-        "d": "κ is independent of the fixed model parameters a, b, and c."
+        "a": "Correct. A deterministic model produces the same evolution from the same initial state and parameters.",
+        "b": "Random variation is not part of a deterministic model unless randomness is explicitly added.",
+        "c": "The initial condition sets the starting state; it does not stop the system.",
+        "d": "Changing the initial state does not change the governing equations."
       },
       "correctAnswer": "a",
       "difficulty": "beginner"
     },
     {
-      "question": "Which plot directly shows the difference between the two x signals?",
+      "question": "What is an initial condition in a dynamical system?",
       "answers": {
-        "a": "The phase portrait x versus y",
-        "b": "The synchronization error |x₁ − x₂|",
-        "c": "The coupling slider",
-        "d": "The elapsed time display"
+        "a": "The state values at the beginning of a simulation.",
+        "b": "The color used to draw a graph.",
+        "c": "The number of plots on a page.",
+        "d": "The final value reached by the system."
       },
       "explanations": {
-        "a": "The phase portrait compares each system's path in its x-y plane.",
-        "b": "Correct. The error plot is the absolute difference between x₁ and x₂.",
-        "c": "The slider sets a parameter and does not show the resulting difference.",
-        "d": "Elapsed time shows the model clock, not the signal difference."
+        "a": "Correct. Initial conditions specify the starting values of the system's state variables.",
+        "b": "Graph colors do not define the starting state.",
+        "c": "The number of plots is a display choice, not an initial condition.",
+        "d": "The final value is an outcome of the evolution, not its starting condition."
+      },
+      "correctAnswer": "a",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "What is a state variable used for?",
+      "answers": {
+        "a": "Describing the system's condition as it evolves.",
+        "b": "Naming a computer file.",
+        "c": "Setting the color of a plot.",
+        "d": "Recording only the final result."
+      },
+      "explanations": {
+        "a": "Correct. State variables describe the changing condition of a dynamical system.",
+        "b": "A file name is not a physical or mathematical state variable.",
+        "c": "Plot color is a display property, not a system state.",
+        "d": "State variables evolve throughout the simulation, not only at the end."
+      },
+      "correctAnswer": "a",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "Which set contains the three state variables of one Rössler oscillator in this experiment?",
+      "answers": {
+        "a": "a, b, and c",
+        "b": "x, y, and z",
+        "c": "κ, Δ, and t",
+        "d": "RMS, error, and phase"
+      },
+      "explanations": {
+        "a": "a, b, and c are fixed model parameters in this experiment.",
+        "b": "Correct. The Rössler oscillator's state is described by x, y, and z.",
+        "c": "κ and Δ are controls, while t denotes time; they are not the oscillator's three state variables.",
+        "d": "RMS and error are measurements, and phase refers to a way of viewing the trajectory."
       },
       "correctAnswer": "b",
       "difficulty": "beginner"
     },
     {
-      "question": "What does increasing the initial difference control do in this simulator?",
+      "question": "What does coupling mean when two dynamical systems are connected?",
       "answers": {
-        "a": "Changes the value of c",
-        "b": "Changes the time step of the numerical method",
-        "c": "Starts the two oscillators farther apart in x",
-        "d": "Turns off both oscillators"
+        "a": "Each system can influence the evolution of the other according to a coupling rule.",
+        "b": "Both systems are forced to have zero state values.",
+        "c": "The systems use different time units by definition.",
+        "d": "The systems' equations are removed."
       },
       "explanations": {
-        "a": "The slider changes an initial state, not the fixed parameter c.",
-        "b": "The time step remains fixed at 0.025 model time units.",
-        "c": "Correct. The slider sets the initial x offset between the two systems.",
-        "d": "The initial difference does not stop the model."
+        "a": "Correct. Coupling adds interaction terms that allow one system to affect another.",
+        "b": "Coupling does not set all state variables to zero.",
+        "c": "Coupling describes interaction, not a required difference in time units.",
+        "d": "The systems continue to follow their equations, with interaction terms added."
       },
-      "correctAnswer": "c",
+      "correctAnswer": "a",
       "difficulty": "beginner"
+    },
+    {
+      "question": "In the symbol κ = 0, what does the zero value represent in this experiment?",
+      "answers": {
+        "a": "The coupling terms vanish, so the oscillators do not influence each other through coupling.",
+        "b": "The simulation time is zero forever.",
+        "c": "All Rössler parameters become zero.",
+        "d": "The oscillators stop changing state."
+      },
+      "explanations": {
+        "a": "Correct. Setting κ to zero removes the mutual coupling terms.",
+        "b": "κ is a coupling parameter, not the simulation clock.",
+        "c": "The fixed parameters a, b, and c are not set by κ.",
+        "d": "Each oscillator continues to evolve according to its own equations."
+      },
+      "correctAnswer": "a",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "What information does a phase portrait show?",
+      "answers": {
+        "a": "One state variable plotted against another state variable.",
+        "b": "Only the computer's current time.",
+        "c": "The project files in alphabetical order.",
+        "d": "The coupling slider position without system data."
+      },
+      "explanations": {
+        "a": "Correct. A phase portrait shows relationships between state variables, such as x versus y.",
+        "b": "A clock display is not a phase portrait.",
+        "c": "File order has no connection to a phase portrait.",
+        "d": "The phase portrait is drawn from the evolving state variables."
+      },
+      "correctAnswer": "a",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "What does the root-mean-square (RMS) of a set of error values summarize?",
+      "answers": {
+        "a": "A typical magnitude of the error values, with larger errors weighted more strongly.",
+        "b": "The coupling slider's color.",
+        "c": "The number of equations in the model.",
+        "d": "The exact time at which the simulation began."
+      },
+      "explanations": {
+        "a": "Correct. RMS combines squared errors and gives a nonnegative summary that emphasizes larger values.",
+        "b": "RMS is calculated from numerical values, not colors.",
+        "c": "RMS is a measurement, not a count of equations.",
+        "d": "RMS summarizes error magnitudes rather than start time."
+      },
+      "correctAnswer": "a",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "Why can two chaotic oscillators with slightly different starting values separate when uncoupled?",
+      "answers": {
+        "a": "Chaotic motion can be sensitive to small differences in initial conditions.",
+        "b": "Uncoupled systems always have random forces added.",
+        "c": "The equations stop applying after the first step.",
+        "d": "Their state variables are fixed by the graph axes."
+      },
+      "explanations": {
+        "a": "Correct. Sensitivity to initial conditions can make nearby chaotic trajectories diverge over time.",
+        "b": "Uncoupled does not mean random; the model remains deterministic.",
+        "c": "The equations continue to govern the system at each step.",
+        "d": "Graph axes display values but do not determine the system's state."
+      },
+      "correctAnswer": "a",
+      "difficulty": "intermediate"
     }
   ]
 }

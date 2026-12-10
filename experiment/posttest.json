@@ -2,88 +2,173 @@
   "version": 2.0,
   "questions": [
     {
-      "question": "In the model, what is the role of κ(x₂ − x₁) in the first oscillator's x equation?",
+      "question": "Which equation is the x equation for the first uncoupled Rössler oscillator?",
       "answers": {
-        "a": "It measures the simulation time.",
-        "b": "It couples oscillator 1 to oscillator 2 through their x values.",
-        "c": "It changes the parameter a in the y equation.",
-        "d": "It adds random noise to oscillator 1."
+        "a": "dx₁/dt = x₁ + a y₁",
+        "b": "dx₁/dt = −y₁ − z₁",
+        "c": "dx₁/dt = b + z₁(x₁ − c)",
+        "d": "dx₁/dt = κ(x₂ − x₁) only"
       },
       "explanations": {
-        "a": "Time is represented by t; this term describes coupling.",
-        "b": "Correct. The term depends on the x difference and is scaled by the coupling strength κ.",
-        "c": "The parameter a is fixed in the y equation.",
-        "d": "The model is deterministic and this term is not random noise."
+        "a": "This is the y equation, not the x equation.",
+        "b": "Correct. The uncoupled Rössler x equation is dx₁/dt = −y₁ − z₁.",
+        "c": "This is the z equation.",
+        "d": "The coupling term is added to the x equation, but it is not the full equation."
       },
       "correctAnswer": "b",
       "difficulty": "beginner"
     },
     {
-      "question": "What does a small, sustained RMS error indicate in this experiment?",
+      "question": "What does the term κ(x₂ − x₁) do in oscillator 1's x equation?",
       "answers": {
-        "a": "The recent x₁ and x₂ signals are close on average.",
-        "b": "The oscillators have stopped evolving.",
-        "c": "The phase portrait is a time series.",
-        "d": "The coupling strength is zero."
+        "a": "It couples oscillator 1 to oscillator 2 through their x values.",
+        "b": "It adds random noise to oscillator 1.",
+        "c": "It changes the fixed parameter c.",
+        "d": "It measures elapsed simulation time."
       },
       "explanations": {
-        "a": "Correct. RMS error summarizes the recent magnitude of the x-signal difference.",
-        "b": "Small difference does not mean the signals are stationary.",
-        "c": "The phase portrait plots state variables against one another.",
-        "d": "At zero coupling the systems evolve independently; the error is not forced to be small."
+        "a": "Correct. The term depends on the x difference and is scaled by κ.",
+        "b": "The simulation is deterministic; this term is not random noise.",
+        "c": "The parameter c remains fixed at 5.7 in this simulation.",
+        "d": "Elapsed time is represented by t, not by the coupling term."
       },
       "correctAnswer": "a",
       "difficulty": "beginner"
     },
     {
-      "question": "Why should you observe the error over time instead of relying on one low reading?",
+      "question": "Why is the coupling called symmetric in this model?",
       "answers": {
-        "a": "A brief dip may not represent sustained agreement between the signals.",
-        "b": "The error plot only works once.",
-        "c": "The RMS error is the same as the coupling slider value.",
-        "d": "A single reading changes the equations."
+        "a": "Both oscillators receive matching coupling terms based on the difference between their x values.",
+        "b": "Only oscillator 1 affects oscillator 2.",
+        "c": "The y and z variables are removed from both systems.",
+        "d": "The initial conditions must be exactly equal."
       },
       "explanations": {
-        "a": "Correct. Sustained low error and overlapping traces provide stronger evidence than a brief dip.",
-        "b": "The error plot updates continuously as the model runs.",
-        "c": "RMS error is calculated from the signal difference, not copied from κ.",
-        "d": "A displayed reading does not alter the equations."
+        "a": "Correct. Oscillator 1 has κ(x₂ − x₁), and oscillator 2 has κ(x₁ − x₂).",
+        "b": "That describes a one-way arrangement, not symmetric coupling.",
+        "c": "The model still contains all three state variables for each oscillator.",
+        "d": "The initial x values can differ; coupling is symmetric because of how the terms are structured."
+      },
+      "correctAnswer": "a",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "What happens to the coupling influence when κ = 0?",
+      "answers": {
+        "a": "The two oscillators evolve independently through the coupling terms.",
+        "b": "Both oscillators stop evolving.",
+        "c": "Their state variables become equal immediately.",
+        "d": "The numerical time step becomes zero."
+      },
+      "explanations": {
+        "a": "Correct. The coupling terms vanish, while each oscillator continues following its own equations.",
+        "b": "Removing coupling does not stop the individual oscillators.",
+        "c": "Zero coupling does not force the systems to become equal.",
+        "d": "The time step remains fixed at 0.025 model time units."
       },
       "correctAnswer": "a",
       "difficulty": "beginner"
     },
     {
-      "question": "What is a phase portrait in this simulation?",
+      "question": "What does the Initial Difference control change when the simulation restarts?",
       "answers": {
-        "a": "A graph of x against elapsed simulation time",
-        "b": "A graph of x against y for each oscillator",
-        "c": "A chart of the quiz score against κ",
-        "d": "A table of the fixed parameters only"
+        "a": "The starting x₂ value relative to x₁.",
+        "b": "The Rössler parameter c.",
+        "c": "The fixed integration time step.",
+        "d": "The color of the error trace."
       },
       "explanations": {
-        "a": "That describes the signal-over-time plot.",
-        "b": "Correct. Each path shows the relationship between x and y as the system evolves.",
-        "c": "The simulator does not graph quiz scores.",
-        "d": "The phase portrait uses evolving state variables."
+        "a": "Correct. The initial states use x₁ = 0.1 and x₂ = 0.1 + Δ, while y and z start equal.",
+        "b": "The control changes an initial state, not the fixed parameter c.",
+        "c": "The time step stays at 0.025 model time units.",
+        "d": "The control changes the system's starting separation, not plot styling."
       },
-      "correctAnswer": "b",
+      "correctAnswer": "a",
       "difficulty": "beginner"
     },
     {
-      "question": "Which conclusion is best supported by the simulator?",
+      "question": "How is the instantaneous synchronization error plotted in this experiment?",
       "answers": {
-        "a": "Every pair of chaotic oscillators synchronizes for any nonzero coupling.",
-        "b": "The model proves all real oscillators behave exactly like the simulation.",
-        "c": "For the selected model and settings, coupling can reduce the difference; the plots should be checked for sustained agreement.",
-        "d": "Synchronization can be identified from the coupling value alone."
+        "a": "|x₁ − x₂|",
+        "b": "x₁ + x₂",
+        "c": "y₁ − y₂ only",
+        "d": "κ × elapsed time"
       },
       "explanations": {
-        "a": "Synchronization depends on the model and parameter values; it is not guaranteed for every nonzero coupling.",
-        "b": "This is an idealized numerical model and does not represent every physical system.",
-        "c": "Correct. The conclusion is limited to the model and should be supported by the observed signals and error.",
-        "d": "The state trajectories and their error provide the relevant evidence."
+        "a": "Correct. The error is the absolute difference between the two x signals.",
+        "b": "The plotted error is not the sum of the x signals.",
+        "c": "The displayed synchronization error uses x, not only y.",
+        "d": "The error is calculated from the oscillator states, not from κ and time."
       },
-      "correctAnswer": "c",
+      "correctAnswer": "a",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "What does the displayed recent RMS error summarize?",
+      "answers": {
+        "a": "The last 100 samples of the absolute x-signal difference.",
+        "b": "The last 100 coupling slider positions.",
+        "c": "The difference between the fixed parameters a and b.",
+        "d": "The number of loops used by the solver."
+      },
+      "explanations": {
+        "a": "Correct. The simulator calculates RMS from the most recent 100 error samples.",
+        "b": "The RMS is based on signal error values, not slider history.",
+        "c": "It summarizes x-signal differences, not fixed parameter differences.",
+        "d": "The RMS is a measurement of recent error, not a count of solver loops."
+      },
+      "correctAnswer": "a",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "Which observation gives the strongest evidence that the x signals are synchronized over the displayed interval?",
+      "answers": {
+        "a": "The x traces overlap and the error stays low over time.",
+        "b": "The coupling slider is above zero for one instant.",
+        "c": "The simulation time has reached 10 units.",
+        "d": "The phase portrait uses two colors."
+      },
+      "explanations": {
+        "a": "Correct. Sustained overlap together with sustained low error is evidence of x-signal synchronization.",
+        "b": "Nonzero coupling alone does not prove synchronization.",
+        "c": "Elapsed time alone does not describe the relationship between the signals.",
+        "d": "Using two colors distinguishes trajectories but does not show synchronization by itself."
+      },
+      "correctAnswer": "a",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "Why is one brief low RMS reading not enough to conclude that the signals are synchronized?",
+      "answers": {
+        "a": "The error may rise again; synchronization should be sustained over time.",
+        "b": "RMS readings do not use numerical values.",
+        "c": "The coupling strength changes automatically after every reading.",
+        "d": "A phase portrait cannot show any system behavior."
+      },
+      "explanations": {
+        "a": "Correct. A short-window dip can be temporary, so observe whether the error remains low.",
+        "b": "RMS is calculated from numerical error samples.",
+        "c": "Recording a reading does not change the coupling strength.",
+        "d": "A phase portrait provides a visual view of the trajectory."
+      },
+      "correctAnswer": "a",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "Which statement correctly describes the numerical method used in the simulation?",
+      "answers": {
+        "a": "Fourth-order Runge–Kutta integration with a fixed time step of 0.025 model time units.",
+        "b": "A random search that changes the equations at every step.",
+        "c": "Euler integration with a time step that is always zero.",
+        "d": "An analog circuit measurement with no numerical integration."
+      },
+      "explanations": {
+        "a": "Correct. The simulator uses fixed-step RK4 with Δt = 0.025.",
+        "b": "The model is deterministic and does not change its equations randomly.",
+        "c": "The method is RK4 and the fixed time step is nonzero.",
+        "d": "This experiment is an idealized numerical simulation, not a physical circuit measurement."
+      },
+      "correctAnswer": "a",
       "difficulty": "intermediate"
     }
   ]
