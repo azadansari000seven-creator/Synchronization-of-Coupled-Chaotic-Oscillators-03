@@ -994,41 +994,30 @@
   // 9. Quizzes (Pretest & Posttest)
   // --------------------------------------------------------------------------
   const PRETEST_QS = [
-    {
-      q: "1. What characterizes a chaotic dynamical system?",
-      opts: ["Linear periodicity", "Sensitive dependence on initial conditions (λ₁ > 0)", "Zero energy dissipation", "Constant steady state"],
-      ans: 1
-    },
-    {
-      q: "2. What happens to two identical uncoupled chaotic oscillators (k = 0) with a tiny initial offset?",
-      opts: ["They stay identically locked", "They diverge exponentially over time", "They both decay to zero", "They oscillate sinusoidally"],
-      ans: 1
-    },
-    {
-      q: "3. Which theorem/method demonstrated in 1990 that chaotic subsystems can synchronize via a single drive signal?",
-      opts: ["Ohm's Law", "Pecora–Carroll Drive–Response", "Fourier Transform", "Kirchhoff's Current Law"],
-      ans: 1
-    }
+    { q: "1. What characterizes a chaotic dynamical system?", opts: ["Linear periodicity", "Sensitive dependence on initial conditions (λ₁ > 0)", "Zero energy dissipation", "Constant steady state"], ans: 1 },
+    { q: "2. What happens to two identical uncoupled chaotic oscillators (k = 0) with a tiny initial offset?", opts: ["They stay identically locked", "They diverge over time", "They both decay to zero", "They oscillate sinusoidally"], ans: 1 },
+    { q: "3. Which method showed that chaotic subsystems can synchronize using a single drive signal?", opts: ["Ohm's Law", "Pecora–Carroll Drive–Response", "Fourier Transform", "Kirchhoff's Current Law"], ans: 1 },
+    { q: "4. In bidirectional diffusive coupling, what does k(x₂ − x₁) represent for oscillator 1?", opts: ["A random disturbance", "The elapsed time", "The influence of oscillator 2's x state on oscillator 1", "The final synchronization error"], ans: 2 },
+    { q: "5. How does complete synchronization appear on an x₁ versus x₂ manifold plot?", opts: ["As a circle", "As a collapse onto the diagonal x₂ = x₁", "As a horizontal line at zero", "As a random cloud"], ans: 1 },
+    { q: "6. What does the critical coupling k_c indicate?", opts: ["The approximate coupling threshold where synchronization becomes stable", "The simulation's starting time", "The largest state variable", "The number of oscillators"], ans: 0 },
+    { q: "7. In a master-to-slave unidirectional setup, which statement is correct?", opts: ["The slave drives the master", "Both systems are disconnected", "The master signal drives the slave", "The coupling is necessarily zero"], ans: 2 },
+    { q: "8. What is commonly observed when a parameter mismatch remains between coupled oscillators?", opts: ["Exact zero error in all cases", "A small bounded residual error may remain", "The equations become linear", "The simulation stops"], ans: 1 },
+    { q: "9. What is the purpose of a fourth-order Runge–Kutta method in this simulation?", opts: ["To numerically integrate the oscillator equations over time", "To select the coupling direction", "To measure a physical voltage", "To create the quiz"], ans: 0 },
+    { q: "10. Which observation is strongest evidence of synchronization?", opts: ["A nonzero coupling setting by itself", "One momentary low error value", "Sustained low error together with overlapping signals", "A longer simulation time alone"], ans: 2 }
   ];
 
   const POSTTEST_QS = [
-    {
-      q: "1. In the x₁ vs x₂ synchronization manifold plot, complete synchronization appears as:",
-      opts: ["A filled random square", "A horizontal line", "Collapse onto the 45° diagonal y = x", "A circle around the origin"],
-      ans: 2
-    },
-    {
-      q: "2. When coupling strength k exceeds k_c in Log₁₀ error view, e(t) decays linearly because:",
-      opts: ["The transverse Lyapunov exponent becomes negative", "The oscillators stop being chaotic", "The time step dt becomes zero", "Parameter mismatch increases"],
-      ans: 0
-    },
-    {
-      q: "3. What happens when a 4% parameter mismatch (Δ = 4%) is present between coupled oscillators?",
-      opts: ["Error reaches exact zero", "Practical/quasi-synchronization with a small bounded residual error", "Oscillators become linear", "Coupling becomes infinite"],
-      ans: 1
-    }
+    { q: "1. In the x₁ vs x₂ synchronization manifold plot, complete synchronization appears as:", opts: ["A filled random square", "A horizontal line", "Collapse onto the 45° diagonal y = x", "A circle around the origin"], ans: 2 },
+    { q: "2. When k exceeds k_c, why can the log error decrease approximately linearly with time?", opts: ["The transverse Lyapunov exponent is negative, causing exponential error decay", "The oscillators stop being chaotic", "The time step becomes zero", "Parameter mismatch increases"], ans: 0 },
+    { q: "3. What may happen when a parameter mismatch is present between coupled oscillators?", opts: ["The error must reach exactly zero", "Practical synchronization can leave a small bounded residual error", "Both systems become linear", "Coupling becomes infinite"], ans: 1 },
+    { q: "4. What should happen after perturbing oscillator 2 when coupling is above the stable synchronization threshold?", opts: ["The simulation must stop", "The trajectories should tend to resynchronize", "The coupling becomes zero", "The equations change to a periodic model"], ans: 1 },
+    { q: "5. What does a negative transverse Lyapunov exponent indicate near the synchronized state?", opts: ["Small transverse differences tend to decay", "The systems are uncoupled", "The state variables are constant", "The integration time step is negative"], ans: 0 },
+    { q: "6. What does the synchronization error meter represent?", opts: ["The coupling parameter only", "The simulation's total run time", "The difference between the selected synchronization signals", "The number of plotted samples"], ans: 2 },
+    { q: "7. In Pecora–Carroll drive–response synchronization, what is sent from the drive system?", opts: ["Every state variable must be copied directly", "A selected drive signal is used to drive the response subsystem", "Only the quiz score", "No signal; the systems are disconnected"], ans: 1 },
+    { q: "8. How does increasing parameter mismatch generally affect exact synchronization?", opts: ["It guarantees zero error", "It can prevent exact matching and leave residual error", "It removes all chaotic behavior", "It sets k_c to zero"], ans: 1 },
+    { q: "9. If the error briefly drops but later rises again, what is the best conclusion?", opts: ["The systems are proven synchronized", "One low reading is enough", "More observation is needed to assess sustained synchronization", "The coupling slider is broken"], ans: 2 },
+    { q: "10. Which evidence should be used together when evaluating synchronization in the experiment?", opts: ["The selected model, signal plots, synchronization manifold, and error over time", "The project name and browser theme", "Only the coupling slider color", "Only the elapsed time"], ans: 0 }
   ];
-
   function renderQuiz(container, questions, prefix) {
     container.innerHTML = questions
       .map(
